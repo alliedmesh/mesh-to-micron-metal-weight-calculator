@@ -1,0 +1,13 @@
+{
+  "name": "mesh-to-micron-metal-weight-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mesh to micron conversion and metal weight for woven wire mesh, perforated sheet and wedge wire. No dependencies.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": "./src/index.js",
+  "scripts": { "test": "node --test", "data": "node data/make.js" },
+  "engines": { "node": ">=18" },
+  "homepage": "https://filters.alliedmesh.com/mesh-to-micron/",
+  "license": "MIT"
+}

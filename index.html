@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wire mesh and perforated sheet formulas: live demo</title>
+<meta name="description" content="Try the open source JavaScript formulas for wire cloth openings, sieve numbers and the weight of perforated sheet. No install, no sign-up.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14181a);--ink:light-dark(#14181a,#f1f3f2);--mut:light-dark(#555f63,#a9b3b6);--line:light-dark(#d3d8d9,#353d40);--field:light-dark(#f3f4f3,#1f2628);--metal:light-dark(#aeb8be,#8d99a3);--hole:light-dark(#002154,#04122b);--err:light-dark(#a3330b,#ff9a6b)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main,header,footer{max-width:1040px;margin:auto;padding:0 20px}header{padding-top:44px}h1{font-size:clamp(28px,5vw,42px);line-height:1.12;margin:0 0 10px;text-wrap:balance}h2{font-size:25px;line-height:1.2;margin:0 0 4px}p{margin:0 0 12px;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+section{border-top:1px solid var(--line);margin-top:36px;padding-top:26px}.two{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:16px 52px;margin-top:16px;align-items:start}
+label{display:grid;grid-template-columns:minmax(0,1fr) 124px 44px;gap:10px;align-items:center;min-height:52px;border-bottom:1px solid var(--line)}label i{font-style:normal;color:var(--mut)}input,select{font:inherit;color:inherit;width:100%;min-width:0;height:44px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--field);font-variant-numeric:tabular-nums}select{grid-column:2/-1}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+svg{display:block;width:100%;height:auto;border-radius:4px}dl{margin:14px 0 0}dl div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:8px 0}dt{color:var(--mut)}dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}.err{color:var(--err);font-weight:600}
+button{font:inherit;font-weight:650;min-height:46px;margin-top:16px;padding:0 18px;border:0;border-radius:4px;background:var(--ink);color:var(--bg);cursor:pointer}button:disabled{opacity:.5;cursor:default}footer{border-top:1px solid var(--line);margin-top:40px;padding-block:22px 44px;color:var(--mut)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<h1>Wire mesh and perforated sheet formulas, live</h1>
+<p>Change a number and the result follows. The code behind this page is free to use and has no dependencies: <a href="https://github.com/alliedmesh/mesh-to-micron-metal-weight-calculator">source on GitHub</a>.</p>
+</header>
+<main>
+<section aria-labelledby="a">
+<h2 id="a">Woven mesh: opening from mesh and wire</h2>
+<p>The same mesh number gives a different opening when the wire changes.</p>
+<div class="two"><form id="cloth">
+<label>Mesh, openings per inch<input name="mesh" type="number" value="100" min="0" step="any" inputmode="decimal"></label>
+<label>Wire diameter<input name="wire" type="number" value="0.1" min="0" step="any" inputmode="decimal"><i>mm</i></label>
+</form><div><div id="cloth-pic"></div><dl id="cloth-out" role="status"></dl></div></div>
+</section>
+<section aria-labelledby="b">
+<h2 id="b">Perforated sheet: weight without the holes</h2>
+<p>Whole holes are placed on the sheet and each one is taken off the weight.</p>
+<div class="two"><form id="sheet">
+<label>Width<input name="width" type="number" value="1000" min="0" step="any" inputmode="decimal"><i>mm</i></label>
+<label>Length<input name="length" type="number" value="2000" min="0" step="any" inputmode="decimal"><i>mm</i></label>
+<label>Thickness<input name="thickness" type="number" value="2" min="0" step="any" inputmode="decimal"><i>mm</i></label>
+<label>Hole size<input name="hole" type="number" value="5" min="0" step="any" inputmode="decimal"><i>mm</i></label>
+<label>Hole pitch<input name="pitch" type="number" value="8" min="0" step="any" inputmode="decimal"><i>mm</i></label>
+<label>Plain edge<input name="margin" type="number" value="10" min="0" step="any" inputmode="decimal"><i>mm</i></label>
+<label>Pattern<select name="pattern"><option value="triangle">Round, triangle</option><option value="straight">Round, straight</option><option value="square">Square holes</option></select></label>
+<label>Metal<select name="density"><option value="7930">Stainless 304</option><option value="7980">Stainless 316L</option><option value="7850">Carbon steel</option><option value="2700">Aluminium</option></select></label>
+</form><div><div id="sheet-pic"></div><dl id="sheet-out" role="status"></dl><button type="button" id="dxf">Download DXF</button></div></div>
+</section>
+</main>
+<footer><p>Made by <a href="https://alliedmesh.com/">AlliedMesh</a>. The full versions draw the part to scale: <a href="https://filters.alliedmesh.com/mesh-to-micron/">mesh to micron converter</a> and <a href="https://filters.alliedmesh.com/metal-weight-calculator/">metal weight calculator</a>.</p><p>Results are calculated from nominal sizes. Real sheet and wire have tolerances.</p></footer>
+<script type="module">
+import {wovenMesh,micronToSieve,perforatedSheet,perforatedDxf} from './src/index.js';
+const $=id=>document.getElementById(id),read=f=>Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,k==='pattern'?v:v===''?NaN:+v]));
+const rows=(el,list)=>{el.replaceChildren(...list.map(([k,v])=>{const d=document.createElement('div'),t=document.createElement('dt'),x=document.createElement('dd');t.textContent=k;x.textContent=v;d.append(t,x);return d}))};
+const fail=(el,pic,e)=>{const p=document.createElement('p');p.className='err';p.textContent=e instanceof RangeError?e.message+'.':'Check the numbers.';el.replaceChildren(p);pic.replaceChildren()};
+const num=(v,d=1)=>v.toLocaleString('en-US',{maximumFractionDigits:d}),W=560,H=230;
+function cloth(){try{const o=read($('cloth')),r=wovenMesh(o),s=micronToSieve(r.opening),p=70,w=p*o.wire/(25.4/o.mesh),b=[];
+ for(let i=0;i<=W/p;i++)b.push(`<rect x="${i*p-w/2}" width="${w}" height="${H}"/>`);for(let i=0;i<=H/p+1;i++)b.push(`<rect y="${i*p-w/2+10}" width="${W}" height="${w}" opacity=".78"/>`);
+ $('cloth-pic').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weave in proportion"><rect width="${W}" height="${H}" fill="var(--hole)"/><g fill="var(--metal)">${b.join('')}</g></svg>`;
+ rows($('cloth-out'),[['Opening',num(r.opening,r.opening<100?1:0)+' µm'],['Open area',num(r.openArea)+'%'],['Weight, stainless 304',num(r.weight,2)+' kg/m²'],['Nearest US sieve',s?`No. ${s.number} (${num(s.micron)} µm)`:'outside the table']])}catch(e){fail($('cloth-out'),$('cloth-pic'),e)}}
+let last;
+function sheet(){try{const o=read($('sheet')),r=perforatedSheet(o),many=r.holes>40000;last=o;$('dxf').disabled=many||!r.holes;$('dxf').textContent=many?'Too many holes for a DXF here':'Download DXF';
+ const p=62,k=p/o.pitch,d=o.hole*k,tri=o.pattern==='triangle',ry=tri?p*.8660254:p,b=[];for(let j=0;j<=H/ry+1;j++)for(let i=0;i<=W/p+1;i++){const x=i*p+(tri&&j%2?p/2:0),y=j*ry+8;b.push(o.pattern==='square'?`<rect x="${x-d/2}" y="${y-d/2}" width="${d}" height="${d}"/>`:`<circle cx="${x}" cy="${y}" r="${d/2}"/>`)}
+ $('sheet-pic').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Hole pattern in proportion"><rect width="${W}" height="${H}" fill="var(--metal)"/><g fill="var(--hole)">${b.join('')}</g></svg>`;
+ rows($('sheet-out'),[['Weight',num(r.weight,2)+' kg'],['Solid sheet',num(r.solid,2)+' kg'],['Number of holes',num(r.holes,0)],['Open area where there are holes',num(r.openArea)+'%'],['Open area of the whole sheet',num(r.openAreaOfSheet)+'%']])}catch(e){$('dxf').disabled=true;fail($('sheet-out'),$('sheet-pic'),e)}}
+$('cloth').addEventListener('input',cloth);$('sheet').addEventListener('input',sheet);for(const f of ['cloth','sheet'])$(f).addEventListener('submit',e=>e.preventDefault());
+$('dxf').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([perforatedDxf(last)],{type:'application/dxf'}));a.download=`perforated-${last.width}x${last.length}x${last.thickness}mm.dxf`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)});
+cloth();sheet();
+</script>
+</body>
+</html>

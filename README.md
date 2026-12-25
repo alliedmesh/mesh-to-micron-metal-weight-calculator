@@ -40,6 +40,8 @@ Sizes that cannot work, such as wire thicker than its pitch, throw a `RangeError
 
 Run the tests with `npm test`.
 
+There is also a Python version with the same functions, in [`python/`](python/).
+
 ## Mesh is not an opening
 
 Mesh is the number of openings along one inch. The opening also depends on the wire:

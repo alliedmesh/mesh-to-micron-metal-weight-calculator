@@ -1,5 +1,7 @@
 # Mesh to micron and metal weight calculator
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25619605.svg)](https://doi.org/10.5281/zenodo.25619605)
+
 Small JavaScript functions for people who work with wire mesh, sieves and perforated metal. They convert mesh to microns, and they weigh perforated sheet, woven mesh and wedge wire with the holes taken off. No dependencies.
 
 ![Two 100 mesh screens with different wire, drawn in proportion](docs/same-mesh.svg)
@@ -89,6 +91,10 @@ A No. 100 test sieve is 150 µm by standard. Industrial cloth sold as 100 mesh m
 - [Metal weight calculator](https://filters.alliedmesh.com/metal-weight-calculator/): adds inch units, tubes, prices and drawings
 
 Found a wrong number? Please open an issue with the sizes you used.
+
+## Cite
+
+AlliedMesh (2026). *Mesh to micron and metal weight calculator for wire mesh, perforated sheet and wedge wire*. Zenodo. https://doi.org/10.5281/zenodo.25619605
 
 ## License
 

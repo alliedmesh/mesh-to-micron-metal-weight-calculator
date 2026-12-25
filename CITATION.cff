@@ -3,6 +3,7 @@ message: If you use this software or its tables, please cite it as below.
 title: Mesh to micron and metal weight calculator
 type: software
 version: 1.0.0
+doi: 10.5281/zenodo.25619605
 date-released: 2026-12-24
 license: MIT
 authors:

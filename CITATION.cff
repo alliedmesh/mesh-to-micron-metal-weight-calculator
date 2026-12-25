@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: If you use this software or its tables, please cite it as below.
+title: Mesh to micron and metal weight calculator
+type: software
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+authors:
+  - name: AlliedMesh
+    website: https://alliedmesh.com/
+repository-code: https://github.com/alliedmesh/mesh-to-micron-metal-weight-calculator
+url: https://filters.alliedmesh.com/mesh-to-micron/
+keywords:
+  - wire mesh
+  - mesh to micron
+  - sieve
+  - perforated metal
+  - filtration

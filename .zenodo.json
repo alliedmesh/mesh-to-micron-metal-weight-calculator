@@ -1,0 +1,12 @@
+{
+  "title": "Mesh to micron and metal weight calculator for wire mesh, perforated sheet and wedge wire",
+  "upload_type": "software",
+  "description": "<p>JavaScript functions and tables that convert mesh and sieve numbers to microns, and calculate the opening, open area and weight of woven wire mesh, perforated sheet and wedge wire. Perforated sheet is calculated by placing whole holes inside a plain edge, and can be written as a DXF drawing. Includes nominal ASTM E11 sieve openings and worked examples of woven mesh as CSV files.</p><p>Results use nominal sizes. The code has no dependencies and comes with tests.</p>",
+  "creators": [{ "name": "AlliedMesh", "affiliation": "Shijiazhuang Allied Import & Export Trading Co., Ltd." }],
+  "license": "MIT",
+  "keywords": ["wire mesh", "mesh to micron", "sieve", "perforated metal", "wedge wire", "open area", "metal weight", "filtration"],
+  "related_identifiers": [
+    { "identifier": "https://filters.alliedmesh.com/mesh-to-micron/", "relation": "isDocumentedBy", "scheme": "url" },
+    { "identifier": "https://filters.alliedmesh.com/metal-weight-calculator/", "relation": "isDocumentedBy", "scheme": "url" }
+  ]
+}

@@ -1,12 +1,39 @@
 {
-  "title": "Mesh to micron and metal weight calculator for wire mesh, perforated sheet and wedge wire",
+  "title": "Mesh to micron and metal weight calculator, with open area tables for wire mesh, perforated sheet and wedge wire",
   "upload_type": "software",
-  "description": "<p>JavaScript functions and tables that convert mesh and sieve numbers to microns, and calculate the opening, open area and weight of woven wire mesh, perforated sheet and wedge wire. Perforated sheet is calculated by placing whole holes inside a plain edge, and can be written as a DXF drawing. Includes nominal ASTM E11 sieve openings and worked examples of woven mesh as CSV files.</p><p>Results use nominal sizes. The code has no dependencies and comes with tests.</p>",
-  "creators": [{ "name": "AlliedMesh", "affiliation": "Shijiazhuang Allied Import & Export Trading Co., Ltd." }],
+  "description": "<p>JavaScript functions and tables that convert mesh and sieve numbers to microns, and calculate the opening, open area and weight of woven wire mesh, perforated sheet and wedge wire. Perforated sheet is calculated by placing whole holes inside a plain edge, and can be written as a DXF drawing. Includes nominal ASTM E11 sieve openings and three calculated tables as CSV files: 259 woven wire mesh combinations with opening, open area and weight, 142 round hole patterns, and 264 wedge wire slot and wire combinations.</p><p>Results use nominal sizes. The code has no dependencies and comes with tests.</p>",
+  "creators": [
+    {
+      "name": "AlliedMesh",
+      "affiliation": "Shijiazhuang Allied Import & Export Trading Co., Ltd."
+    }
+  ],
   "license": "MIT",
-  "keywords": ["wire mesh", "mesh to micron", "sieve", "perforated metal", "wedge wire", "open area", "metal weight", "filtration"],
+  "keywords": [
+    "wire mesh",
+    "mesh to micron",
+    "sieve",
+    "perforated metal",
+    "wedge wire",
+    "open area",
+    "metal weight",
+    "filtration"
+  ],
   "related_identifiers": [
-    { "identifier": "https://filters.alliedmesh.com/mesh-to-micron/", "relation": "isDocumentedBy", "scheme": "url" },
-    { "identifier": "https://filters.alliedmesh.com/metal-weight-calculator/", "relation": "isDocumentedBy", "scheme": "url" }
+    {
+      "identifier": "https://filters.alliedmesh.com/mesh-to-micron/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://filters.alliedmesh.com/metal-weight-calculator/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://filters.alliedmesh.com/wedge-wire-open-area/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
   ]
 }

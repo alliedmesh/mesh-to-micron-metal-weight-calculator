@@ -77,6 +77,13 @@ A No. 100 test sieve is 150 µm by standard. Industrial cloth sold as 100 mesh m
 
 - [`data/astm-e11-sieves.csv`](data/astm-e11-sieves.csv): sieve number and opening in mm, microns and inches
 - [`data/woven-mesh-examples.csv`](data/woven-mesh-examples.csv): opening, open area and weight for common mesh numbers with example wires
+- [`data/woven-wire-mesh.csv`](data/woven-wire-mesh.csv): 259 mesh and wire combinations with opening, open area, weight in 304 and 316L, and the nearest US sieve
+- [`data/perforated-round-holes.csv`](data/perforated-round-holes.csv): open area of 142 round hole patterns, 60° and 90°
+- [`data/wedge-wire-open-area.csv`](data/wedge-wire-open-area.csv): open area of 264 slot and wire face combinations
+
+**[Read the tables online](https://alliedmesh.github.io/mesh-to-micron-metal-weight-calculator/tables/)**
+
+All values are calculated from nominal sizes. They are not measured and not a stock list. Rebuild them with `npm run data`.
 
 `npm run data` writes both files again from the code.
 
